@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Add round — Fairway IQ{% endblock %}
+{% block content %}
+<header class="page-head"><div><span class="eyebrow">NEW RESULT</span><h1>Log a round</h1><p>It takes about one minute and improves every recommendation.</p></div></header>
+<section class="panel form-panel">
+<form method="post" class="form-grid">
+  <label class="span-2">Course<input name="course" required placeholder="e.g. Roscommon Golf Club"></label>
+  <label>Date<input type="date" name="played_on" value="{{ today }}" required></label>
+  <label>Score<input type="number" name="score" min="40" max="200" required placeholder="86"></label>
+  <label>Course par<input type="number" name="par" value="72" min="54" max="80" required></label>
+  <label>Putts<input type="number" name="putts" value="36" min="10" max="80" required></label>
+  <label>Fairways hit<input type="number" name="fairways_hit" value="7" min="0" max="18"></label>
+  <label>Fairways available<input type="number" name="fairways_total" value="14" min="0" max="18"></label>
+  <label>Greens in regulation<input type="number" name="greens_hit" value="6" min="0" max="18"></label>
+  <label>Penalty shots<input type="number" name="penalties" value="0" min="0" max="30"></label>
+  <label class="span-2">Notes<textarea name="notes" rows="4" placeholder="What felt good? Where did shots go?"></textarea></label>
+  <div class="span-2 form-actions"><a class="button ghost" href="{{ url_for('rounds') }}">Cancel</a><button class="button" type="submit">Save round</button></div>
+</form>
+</section>
+{% endblock %}

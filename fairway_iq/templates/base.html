@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081713">
+  <title>{% block title %}Fairway IQ{% endblock %}</title>
+  <meta name="description" content="Personal golf improvement, practice and performance tracking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body class="{% if current_user.is_authenticated %}app-shell{% endif %}">
+{% if current_user.is_authenticated %}
+  <aside class="sidebar" id="sidebar">
+    <a href="{{ url_for('dashboard') }}" class="brand">
+      <span class="brand-mark">F</span>
+      <span><strong>Fairway</strong><em>IQ</em></span>
+    </a>
+    <nav class="nav-list">
+      <a class="{{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}"><span>⌂</span> Overview</a>
+      <a class="{{ 'active' if request.endpoint in ['rounds','add_round'] }}" href="{{ url_for('rounds') }}"><span>◉</span> Rounds</a>
+      <a class="{{ 'active' if request.endpoint == 'practice' }}" href="{{ url_for('practice') }}"><span>↗</span> Practice</a>
+      <a class="{{ 'active' if request.endpoint == 'clubs' }}" href="{{ url_for('clubs') }}"><span>⌁</span> Club bag</a>
+      <a class="{{ 'active' if request.endpoint == 'swings' }}" href="{{ url_for('swings') }}"><span>▷</span> Swing library</a>
+      <a class="{{ 'active' if request.endpoint == 'coach' }}" href="{{ url_for('coach') }}"><span>✦</span> IQ Coach</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-profile">
+        <div class="avatar">{{ current_user.name[0]|upper }}</div>
+        <div><strong>{{ current_user.name }}</strong><small>HCP {{ '%.1f'|format(current_user.handicap) }}</small></div>
+      </div>
+      <a class="quiet-link" href="{{ url_for('profile') }}">Settings</a>
+      <a class="quiet-link" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </aside>
+  <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+  <main class="main">
+{% endif %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="toast-stack">
+      {% for category, message in messages %}
+      <div class="toast {{ category }}">{{ message }}<button aria-label="Close">×</button></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+{% if current_user.is_authenticated %}
+  </main>
+  <nav class="bottom-nav">
+    <a href="{{ url_for('dashboard') }}"><span>⌂</span>Home</a>
+    <a href="{{ url_for('rounds') }}"><span>◉</span>Rounds</a>
+    <a class="add-round" href="{{ url_for('add_round') }}"><span>＋</span></a>
+    <a href="{{ url_for('practice') }}"><span>↗</span>Practice</a>
+    <a href="{{ url_for('coach') }}"><span>✦</span>Coach</a>
+  </nav>
+{% endif %}
+</body>
+</html>

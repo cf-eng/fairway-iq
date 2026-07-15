@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Rounds — Fairway IQ{% endblock %}
+{% block content %}
+<header class="page-head"><div><span class="eyebrow">PERFORMANCE</span><h1>Your rounds</h1><p>Every score tells you where the next improvement lives.</p></div><a class="button" href="{{ url_for('add_round') }}">＋ Add round</a></header>
+<section class="kpi-grid three">
+  <article class="kpi"><small>BEST SCORE</small><strong>{{ stats.best_score or '—' }}</strong><span>Personal best logged</span></article>
+  <article class="kpi"><small>AVERAGE PUTTS</small><strong>{{ stats.avg_putts or '—' }}</strong><span>Per 18 holes</span></article>
+  <article class="kpi"><small>PENALTIES</small><strong>{{ stats.avg_penalties or '—' }}</strong><span>Average per round</span></article>
+</section>
+<section class="panel table-panel">
+  <div class="panel-title"><div><span class="eyebrow">HISTORY</span><h2>Round log</h2></div></div>
+  <div class="responsive-table">
+    <table><thead><tr><th>Date</th><th>Course</th><th>Score</th><th>To par</th><th>Fairways</th><th>GIR</th><th>Putts</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rounds %}
+      <tr><td>{{ r.played_on.strftime('%d %b %Y') }}</td><td><b>{{ r.course }}</b></td><td><strong>{{ r.score }}</strong></td><td>{{ '%+d'|format(r.score-r.par) }}</td><td>{{ r.fairways_hit }}/{{ r.fairways_total }}</td><td>{{ r.greens_hit }}/18</td><td>{{ r.putts }}</td><td><form method="post" action="{{ url_for('delete_round', round_id=r.id) }}" onsubmit="return confirm('Delete this round?')"><button class="icon-button" title="Delete">×</button></form></td></tr>
+    {% else %}
+      <tr><td colspan="8"><div class="empty"><h3>No rounds yet</h3><p>Log your first score to unlock analytics.</p></div></td></tr>
+    {% endfor %}
+    </tbody></table>
+  </div>
+</section>
+{% endblock %}

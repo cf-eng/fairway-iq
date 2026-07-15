@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Log in — Fairway IQ{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <a href="/" class="brand"><span class="brand-mark">F</span><span><strong>Fairway</strong><em>IQ</em></span></a>
+  <div class="auth-card">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Continue your progress</h1>
+    <p>Your golf plan is waiting.</p>
+    <form method="post" class="form-stack">
+      <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <label class="check"><input type="checkbox" name="remember"> Keep me logged in</label>
+      <button class="button full" type="submit">Log in</button>
+    </form>
+    <small>New here? <a href="{{ url_for('register') }}">Create a free account</a></small>
+  </div>
+</div>
+{% endblock %}

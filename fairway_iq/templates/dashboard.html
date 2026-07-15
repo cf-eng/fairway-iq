@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Fairway IQ{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><span class="eyebrow">YOUR PERFORMANCE HUB</span><h1>Good {{ 'morning' if now_hour|default(9) < 12 else 'afternoon' }}, {{ current_user.name.split()[0] }}</h1><p>Here is the clearest opportunity in your game.</p></div>
+  <a class="button" href="{{ url_for('add_round') }}">＋ Add round</a>
+</header>
+
+<section class="kpi-grid">
+  <article class="kpi featured"><small>HANDICAP</small><strong>{{ '%.1f'|format(current_user.handicap) }}</strong><span>Current index</span></article>
+  <article class="kpi"><small>AVERAGE SCORE</small><strong>{{ stats.avg_score if stats.avg_score else '—' }}</strong><span>{{ stats.round_count }} recorded rounds</span></article>
+  <article class="kpi"><small>FAIRWAYS</small><strong>{{ stats.fairway_pct }}%</strong><span>Accuracy from the tee</span></article>
+  <article class="kpi"><small>GREENS</small><strong>{{ stats.gir_pct }}%</strong><span>Greens in regulation</span></article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel chart-panel">
+    <div class="panel-title"><div><span class="eyebrow">FORM</span><h2>Scoring trend</h2></div><a href="{{ url_for('rounds') }}">View rounds</a></div>
+    {% if stats.trend %}
+      <canvas id="scoreChart" data-points='{{ stats.trend|tojson }}'></canvas>
+    {% else %}
+      <div class="empty"><span>◌</span><h3>No scoring trend yet</h3><p>Add a round to build your performance chart.</p><a href="{{ url_for('add_round') }}">Log first round</a></div>
+    {% endif %}
+  </article>
+  <article class="panel coach-panel">
+    <div class="panel-title"><div><span class="eyebrow">IQ COACH</span><h2>Today’s focus</h2></div><span class="spark">✦</span></div>
+    {% set top = recommendations[0] %}
+    <span class="priority">{{ top.priority }}</span>
+    <h3>{{ top.title }}</h3>
+    <p>{{ top.text }}</p>
+    <div class="drill"><small>RECOMMENDED SESSION</small><b>{{ top.drill }}</b></div>
+    <a class="button ghost full" href="{{ url_for('coach') }}">Open full plan</a>
+  </article>
+</section>
+
+<section class="dashboard-grid lower">
+  <article class="panel">
+    <div class="panel-title"><div><span class="eyebrow">RECENT</span><h2>Latest rounds</h2></div><a href="{{ url_for('add_round') }}">Add</a></div>
+    <div class="data-list">
+    {% for r in rounds %}
+      <div class="data-row"><div class="round-score">{{ r.score }}</div><div><b>{{ r.course }}</b><small>{{ r.played_on.strftime('%d %B %Y') }} · Par {{ r.par }}</small></div><span class="{{ 'good' if r.score <= r.par + 10 else '' }}">{{ '%+d'|format(r.score-r.par) }}</span></div>
+    {% else %}
+      <div class="empty compact"><p>Your latest rounds will appear here.</p></div>
+    {% endfor %}
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><div><span class="eyebrow">PRACTICE</span><h2>Recent sessions</h2></div><a href="{{ url_for('practice') }}">Log</a></div>
+    <div class="data-list">
+    {% for p in practices %}
+      <div class="data-row"><div class="round-score practice-icon">↗</div><div><b>{{ p.focus }}</b><small>{{ p.practiced_on.strftime('%d %B') }} · {{ p.duration }} min · {{ p.balls_hit }} balls</small></div><span>{{ '★' * p.rating }}</span></div>
+    {% else %}
+      <div class="empty compact"><p>Your practice work will appear here.</p></div>
+    {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}IQ Coach — Fairway IQ{% endblock %}
+{% block content %}
+<header class="page-head coach-head"><div><span class="eyebrow">PERSONALISED PLAN</span><h1><span>✦</span> IQ Coach</h1><p>Recommendations based on the numbers you have recorded.</p></div></header>
+<section class="coach-summary panel">
+  <div><small>ROUNDS ANALYSED</small><strong>{{ stats.round_count }}</strong></div>
+  <div><small>SCORING AVERAGE</small><strong>{{ stats.avg_score or '—' }}</strong></div>
+  <div><small>BEST ROUND</small><strong>{{ stats.best_score or '—' }}</strong></div>
+  <div><small>PRIMARY SIGNAL</small><strong>{{ 'Approach' if stats.gir_pct < stats.fairway_pct else 'Driving' }}</strong></div>
+</section>
+<section class="recommendation-grid">
+{% for item in recommendations %}
+  <article class="recommendation-card">
+    <div class="number">0{{ loop.index }}</div><span class="priority">{{ item.priority }}</span>
+    <h2>{{ item.title }}</h2><p>{{ item.text }}</p>
+    <div class="drill"><small>YOUR DRILL</small><b>{{ item.drill }}</b></div>
+  </article>
+{% endfor %}
+</section>
+<section class="panel disclaimer"><b>How this MVP works</b><p>The coach currently uses transparent rules from your fairway, green, putting and penalty statistics. It does not claim to diagnose biomechanics from video. Automated computer-vision analysis can be added later.</p></section>
+{% endblock %}

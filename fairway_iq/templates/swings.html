@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Swing library — Fairway IQ{% endblock %}
+{% block content %}
+<header class="page-head"><div><span class="eyebrow">VIDEO JOURNAL</span><h1>Swing library</h1><p>Store checkpoints and compare how your motion develops.</p></div></header>
+<section class="panel upload-panel">
+  <form method="post" enctype="multipart/form-data" class="upload-form">
+    <label class="drop-zone"><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" required><span>▷</span><b>Choose a swing video</b><small>MP4, MOV, M4V or WEBM · maximum 80 MB</small></label>
+    <label>Club<select name="club">{% for c in club_names %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>Camera view<select name="view"><option>Down the line</option><option>Face on</option><option>Behind</option></select></label>
+    <label class="grow">Notes<input name="notes" placeholder="Feel or change being tested"></label>
+    <button class="button" type="submit">Upload swing</button>
+  </form>
+</section>
+<section class="video-grid">
+{% for s in swings %}
+  <article class="video-card">
+    <video controls preload="metadata"><source src="{{ url_for('static', filename='uploads/' + s.filename) }}"></video>
+    <div><span class="pill">{{ s.view }}</span><h3>{{ s.club }}</h3><p>{{ s.notes or 'No notes added.' }}</p><small>{{ s.uploaded_on.strftime('%d %B %Y · %H:%M') }}</small></div>
+  </article>
+{% else %}
+  <article class="panel empty span-all"><span>▷</span><h3>No swings uploaded</h3><p>Film down the line or face on and begin a visual improvement journal.</p></article>
+{% endfor %}
+</section>
+{% endblock %}

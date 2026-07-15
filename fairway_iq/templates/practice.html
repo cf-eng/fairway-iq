@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Practice — Fairway IQ{% endblock %}
+{% block content %}
+<header class="page-head"><div><span class="eyebrow">TRAIN WITH PURPOSE</span><h1>Practice journal</h1><p>Consistency comes from remembering what works.</p></div></header>
+<section class="dashboard-grid">
+  <article class="panel form-panel">
+    <div class="panel-title"><div><span class="eyebrow">NEW SESSION</span><h2>Log practice</h2></div></div>
+    <form method="post" class="form-grid">
+      <label>Focus<select name="focus"><option>Driving</option><option>Approach play</option><option>Wedges</option><option>Chipping</option><option>Bunkers</option><option>Putting</option><option>On-course practice</option></select></label>
+      <label>Date<input type="date" name="practiced_on" value="{{ today }}" required></label>
+      <label>Minutes<input type="number" name="duration" value="45" min="5" max="360" required></label>
+      <label>Balls hit<input type="number" name="balls_hit" value="50" min="0" max="1000"></label>
+      <label>Session rating<select name="rating"><option value="1">1 — Difficult</option><option value="2">2</option><option value="3" selected>3 — Solid</option><option value="4">4</option><option value="5">5 — Excellent</option></select></label>
+      <label class="span-2">Notes<textarea name="notes" rows="4" placeholder="Key feel, drill or outcome"></textarea></label>
+      <button class="button span-2" type="submit">Save session</button>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><div><span class="eyebrow">HISTORY</span><h2>Recent work</h2></div></div>
+    <div class="timeline">
+    {% for p in sessions %}
+      <div class="timeline-item"><i></i><div><small>{{ p.practiced_on.strftime('%d %B %Y') }}</small><h3>{{ p.focus }}</h3><p>{{ p.duration }} minutes · {{ p.balls_hit }} balls</p><span>{{ '★' * p.rating }}{{ '☆' * (5-p.rating) }}</span>{% if p.notes %}<blockquote>{{ p.notes }}</blockquote>{% endif %}</div></div>
+    {% else %}
+      <div class="empty"><h3>No sessions logged</h3><p>Your practice history will build here.</p></div>
+    {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

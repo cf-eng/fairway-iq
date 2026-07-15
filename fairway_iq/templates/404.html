@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Not found — Fairway IQ{% endblock %}
+{% block content %}
+<div class="not-found"><span>404</span><h1>That shot went offline.</h1><p>The page could not be found.</p><a class="button" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('index') }}">Back to safety</a></div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Fairway IQ — Your personal golf coach{% endblock %}
+{% block content %}
+<div class="landing">
+  <header class="landing-nav">
+    <a href="/" class="brand"><span class="brand-mark">F</span><span><strong>Fairway</strong><em>IQ</em></span></a>
+    <div><a class="text-button" href="{{ url_for('login') }}">Log in</a><a class="button small" href="{{ url_for('register') }}">Start free</a></div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR GAME, MADE CLEAR</span>
+      <h1>Know what to practise.<br><span>Play better golf.</span></h1>
+      <p>Fairway IQ turns your rounds, practice and swing videos into one focused improvement plan.</p>
+      <div class="hero-actions">
+        <a class="button large" href="{{ url_for('register') }}">Build my golf plan →</a>
+        <span>No card. Free MVP.</span>
+      </div>
+      <div class="trust-row">
+        <div><b>01</b><span>Log your game</span></div>
+        <div><b>02</b><span>Find lost strokes</span></div>
+        <div><b>03</b><span>Practise with purpose</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-card">
+        <div class="phone-head"><span>Today</span><div class="avatar">P</div></div>
+        <small>GOOD MORNING</small>
+        <h3>Your next breakthrough</h3>
+        <div class="focus-card">
+          <span class="pill">TOP PRIORITY</span>
+          <h4>Approach play</h4>
+          <p>12% below your target GIR</p>
+          <div class="progress"><i style="width:62%"></i></div>
+        </div>
+        <div class="phone-grid">
+          <div><small>HANDICAP</small><strong>13.8</strong><em>↓ 0.6</em></div>
+          <div><small>BEST ROUND</small><strong>79</strong><em>Season</em></div>
+        </div>
+        <div class="coach-bubble"><b>✦ IQ Coach</b><p>Try the 100–140 yard ladder today.</p></div>
+      </div>
+      <div class="floating-stat stat-one"><b>68%</b><span>Fairways</span></div>
+      <div class="floating-stat stat-two"><b>4.2</b><span>Strokes found</span></div>
+    </div>
+  </section>
+  <section class="feature-strip">
+    <article><span>◉</span><h3>Round intelligence</h3><p>See scoring trends, fairways, greens, putts and penalties without spreadsheet clutter.</p></article>
+    <article><span>↗</span><h3>Purposeful practice</h3><p>Turn weaknesses into simple sessions you can actually complete at the range or putting green.</p></article>
+    <article><span>✦</span><h3>Personal coaching</h3><p>Get recommendations driven by your numbers instead of generic golf advice.</p></article>
+  </section>
+</div>
+{% endblock %}
